@@ -1,6 +1,6 @@
 # Personal Website
 
-A lightweight, responsive personal website built with plain HTML, CSS, and a small page view counter script. No package dependencies or build step.
+A lightweight, responsive personal website built with plain HTML, CSS, and JavaScript. No package dependencies or build step.
 
 [Live site →](https://taoran92.github.io/)
 
@@ -11,6 +11,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open http://127.0.0.1:8000.
+
+## Open Source
+
+Each page load randomly selects five distinct merged pull requests per project card. The browser samples the lists in `index.html` locally, so visitors make no GitHub API requests. Selections can overlap across reloads.
+
+To add a merged PR, copy a `<li hidden>` entry in the relevant `.contribution-list` and edit its link, accessible label, title, description, and PR number. The five entries without `hidden` set the sample size and remain visible when JavaScript is disabled. They participate in the same draw as the other entries.
 
 ## Page view statistics
 
