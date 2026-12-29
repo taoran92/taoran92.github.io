@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f8fa">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Ran Tao, a software engineer at ByteDance working on Apache Flink. Apache Calcite committer and contributor to Paimon and Flink.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ran Tao · Software Engineer">
@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://taoran92.github.io/">
     <title>Ran Tao · Software Engineer</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=projects-9">
+    <link rel="stylesheet" href="styles.css?v=reading-1">
     <script src="visitors.js?v=3" defer></script>
   </head>
   <body>
@@ -50,54 +50,31 @@
           </div>
 
           <div class="highlights-heading">
-            <h3 id="highlights-title">Highlights</h3>
+            <h3 id="highlights-title">Selected contributions</h3>
             <a href="#projects">By Project <span aria-hidden="true">↓</span></a>
           </div>
-          <table class="highlights" aria-labelledby="highlights-title">
-            <thead>
-              <tr>
-                <th scope="col">Contribution</th>
-                <th scope="col">Impact</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a href="https://github.com/apache/paimon/pull/10547">Partial updates with independent sort orders <span class="pr-number">Paimon #10547 <span aria-hidden="true">↗</span></span></a>
-                  <p>Added per-group ordering so each group of columns can keep the earliest or latest event during a merge.</p>
-                </td>
-                <td>A single row can retain both the latest account status and the first referral channel, even when events arrive out of order.</td>
-              </tr>
-              <tr>
-                <td>
-                  <a href="https://github.com/apache/paimon/pull/12298">Arrow pre-filters for vector search <span class="pr-number">PyPaimon #12298 <span aria-hidden="true">↗</span></span></a>
-                  <p>Evaluated integer predicates in Arrow batches while keeping matches aligned with physical row positions after deletes.</p>
-                </td>
-                <td>Single query filtered by tenant ID<br>Median pre-filter time <span class="metric">44.12 ms → 15.52 ms (−64.8%)</span><br>Median end-to-end time <span class="metric">70.08 ms → 39.55 ms (−43.6%)</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <a href="https://github.com/apache/paimon-rust/pull/1653">Bucket keys across column renames <span class="pr-number">Paimon Rust #1653 <span aria-hidden="true">↗</span></span></a>
-                  <p>Kept bucket keys bound to the original columns when one ALTER statement renames a column and reuses its old name.</p>
-                </td>
-                <td>Updates stay in the same bucket. In the regression test, a key that returned both 100 and 999 now returns only the latest value, 999.</td>
-              </tr>
-              <tr>
-                <td>
-                  <a href="https://github.com/apache/paimon/pull/12049">Deletion vector reuse during reranking <span class="pr-number">PyPaimon #12049 <span aria-hidden="true">↗</span></span></a>
-                  <p>Reused deletion checks from the index search when fetching original vectors to refine the ranking at the same snapshot.</p>
-                </td>
-                <td>Eight queries on one file with half its rows deleted<br>DV reads <span class="metric">3 → 1 (−66.7%)</span><br>Local median batch time <span class="metric">9.77 ms → 7.24 ms (−25.9%)</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <a href="https://github.com/apache/paimon/pull/11967">Nested fields in multimodal reads <span class="pr-number">PyPaimon #11967 <span aria-hidden="true">↗</span></span></a>
-                  <p>Identified BLOBs by source path and column position when Arrow flattened nested fields with conflicting names.</p>
-                </td>
-                <td>Batch and streaming reads now preserve both the scalar and the BLOB bytes when <code>meta.x</code> maps to an existing <code>meta_x</code> column.</td>
-              </tr>
-            </tbody>
-          </table>
+          <ul class="highlights" aria-labelledby="highlights-title">
+            <li>
+              <a href="https://github.com/apache/paimon/pull/10547">Independent sort orders for partial updates <span class="pr-number">Paimon #10547 <span aria-hidden="true">↗</span></span></a>
+              <p>Keep the first referral channel and the latest account status in one row, even if events arrive out of order.</p>
+            </li>
+            <li>
+              <a href="https://github.com/apache/paimon/pull/12298">Faster vector search with Arrow pre-filters <span class="pr-number">PyPaimon #12298 <span aria-hidden="true">↗</span></span></a>
+              <p>Single query filtered by tenant ID · Median end-to-end time <strong class="metric">70.08 ms → 39.55 ms (−43.6%)</strong>.</p>
+            </li>
+            <li>
+              <a href="https://github.com/apache/paimon-rust/pull/1653">Stable bucket keys after column renames <span class="pr-number">Paimon Rust #1653 <span aria-hidden="true">↗</span></span></a>
+              <p>Updates stay in the right bucket even when another column takes the old name.</p>
+            </li>
+            <li>
+              <a href="https://github.com/apache/paimon/pull/12049">Fewer deletion vector reads during reranking <span class="pr-number">PyPaimon #12049 <span aria-hidden="true">↗</span></span></a>
+              <p>Eight queries on one file with 50% of rows deleted · DV reads <strong class="metric">3 → 1 (−66.7%)</strong>.</p>
+            </li>
+            <li>
+              <a href="https://github.com/apache/paimon/pull/11967">Reliable reads of nested BLOBs <span class="pr-number">PyPaimon #11967 <span aria-hidden="true">↗</span></span></a>
+              <p>Batch and streaming reads preserve both values when <code>meta.x</code> and <code>meta_x</code> share a flattened name.</p>
+            </li>
+          </ul>
 
           <h3 id="projects">By Project</h3>
           <div class="projects">
