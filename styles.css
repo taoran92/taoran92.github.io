@@ -51,7 +51,6 @@ h3 { font-size: 17px; line-height: 1.5; font-weight: 600; }
 .community-section > h3, .community-activities > h3 { margin-bottom: 14px; font-size: 15px; }
 .project-links, .pr-number { color: var(--accent); }
 .community-section a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.snapshot-date { margin-left: 10px; white-space: nowrap; }
 .highlights {
   width: 100%;
   margin-bottom: 32px;
@@ -171,9 +170,6 @@ h3 { font-size: 17px; line-height: 1.5; font-weight: 600; }
   .section-heading { margin-bottom: 16px; }
   h2 { font-size: 17px; }
   .section-heading p { font-size: 11px; }
-  .community-section .section-heading { display: block; }
-  .community-section .section-heading p { margin-top: 4px; }
-  .snapshot-date { display: inline-block; margin-left: 0; }
   .highlights { margin-bottom: 24px; }
   .highlights thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .highlights tbody, .highlights tbody tr, .highlights td { display: block; }
