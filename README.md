@@ -14,7 +14,7 @@ Open http://127.0.0.1:8000.
 
 ## Open Source
 
-Highlights link to a fixed selection of merged PRs. Each expandable repository row shows up to 10 randomly selected merged PRs in reverse chronological order. Use **Show all** to view the complete snapshot and **Show fewer** to return to the same selection. Without JavaScript, expanding a repository shows the full list. Sampling runs locally without any GitHub API requests.
+Highlights link to a fixed selection of merged PRs. Each repository opens with its 10 most recently merged PRs, newest first. **Show all** reveals older PRs below those 10, and **Show fewer** hides them again. Repositories with 10 or fewer PRs always show the full list. Without JavaScript, expanding a repository shows the full snapshot. The page makes no GitHub API requests.
 
 Maintain the snapshot manually in `index.html`. Add each merged PR as a `<li>` in the corresponding `.project-details ul`, newest first. Include the PR link, number, summary, type and merge month. For performance results, use `.pr-impact` to show the workload, metric, before and after values, units and percentage change. Update the repository count and date together.
 

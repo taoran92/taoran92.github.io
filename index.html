@@ -679,16 +679,13 @@
           </div>
 
           <script>
-            const sampleSize = 10;
+            const initialLimit = 10;
             for (const list of document.querySelectorAll(".project-details ul")) {
-              const pool = Array.from(list.children);
-              const count = pool.length;
-              if (count <= sampleSize) continue;
+              const count = list.childElementCount;
+              if (count <= initialLimit) continue;
 
-              // Keep the random sample in date order. Without JS the full list stays readable.
-              for (let i = 0; i < sampleSize; i++) {
-                pool.splice(Math.floor(Math.random() * pool.length), 1);
-              }
+              // The snapshot is newest first. Only toggle older PRs.
+              const olderPRs = Array.from(list.children).slice(initialLimit);
               const heading = list.parentElement.querySelector("h4");
               const button = list.parentElement.querySelector("button");
               const collapse = button.cloneNode();
@@ -697,8 +694,8 @@
               list.after(collapse);
 
               function showAll(expanded) {
-                for (const item of pool) item.hidden = !expanded;
-                heading.textContent = expanded ? `${count} merged PRs` : `${sampleSize} of ${count} merged PRs`;
+                for (const item of olderPRs) item.hidden = !expanded;
+                heading.textContent = expanded ? `${count} merged PRs` : `${initialLimit} of ${count} merged PRs`;
                 collapse.hidden = !expanded;
                 button.textContent = expanded ? "Show fewer" : `Show all ${count}`;
                 button.setAttribute("aria-expanded", String(expanded));
