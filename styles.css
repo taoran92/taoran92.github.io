@@ -56,7 +56,7 @@ h3 { font-size: 16px; line-height: 1.5; font-weight: 600; }
 .highlights li { padding: 15px 0 16px; border-bottom: 1px solid var(--line); }
 .highlights a { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.5; }
 .highlights p { margin-top: 4px; color: #4b5b6c; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
-.metric { white-space: nowrap; color: #25374b; font-weight: 550; font-variant-numeric: tabular-nums; }
+.metric { white-space: nowrap; }
 .highlights code { font: 13px var(--mono); }
 .community-section img { object-fit: contain; }
 .pr-number, .pr-count, .project-details time { font: 12px/1.6 var(--mono); white-space: nowrap; }
