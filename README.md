@@ -14,9 +14,9 @@ Open http://127.0.0.1:8000.
 
 ## Open Source
 
-Each page load randomly selects five distinct merged pull requests per project card. The browser samples the lists in `index.html` locally, so visitors make no GitHub API requests. Selections can overlap across reloads.
+Highlights link to a fixed selection of merged PRs. Each expandable repository row shows up to five randomly selected merged PRs in reverse chronological order. Use **Show all** to view the complete snapshot. Without JavaScript, expanding a repository shows the full list. Sampling runs locally without any GitHub API requests.
 
-To add a merged PR, copy a `<li hidden>` entry in the relevant `.contribution-list` and edit its link, accessible label, title, description, and PR number. The five entries without `hidden` set the sample size and remain visible when JavaScript is disabled. They participate in the same draw as the other entries.
+To refresh the snapshot, check the GitHub search linked from the Open Source heading. Add each new merged PR as a `<li>` in the corresponding `.project-details ul` in `index.html`. Include its link, number, summary, type, and merge month. Update the repository counts, total, and snapshot date together.
 
 ## Page view statistics
 
