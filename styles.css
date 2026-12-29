@@ -70,8 +70,7 @@ h3 { font-size: 16px; line-height: 1.5; font-weight: 600; }
 .highlights td { padding: 15px 20px; border-top: 1px solid var(--line); vertical-align: middle; }
 .highlights a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--ink); font-weight: 600; font-size: 15px; text-wrap: balance; }
 .highlights p { margin-top: 4px; }
-.highlights strong { font-weight: 600; color: var(--accent); }
-.metric { display: inline-block; color: var(--accent); font-variant-numeric: tabular-nums; }
+.metric { display: inline-block; font-variant-numeric: tabular-nums; }
 .highlights code { font: 12px var(--mono); }
 .community-section img { object-fit: contain; }
 .pr-number, .pr-count, .project-details time { font: 12px/1.6 var(--mono); white-space: nowrap; }
