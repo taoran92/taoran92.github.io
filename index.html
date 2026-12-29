@@ -87,7 +87,7 @@
               </summary>
               <div class="project-details">
                 <div class="pr-heading">
-                  <h4>Merged PRs</h4>
+                  <h4>PRs</h4>
                   <button type="button" hidden aria-expanded="false" aria-controls="paimon-prs"></button>
                 </div>
                 <ul id="paimon-prs">
@@ -372,7 +372,7 @@
               </summary>
               <div class="project-details">
                 <div class="pr-heading">
-                  <h4>Merged PRs</h4>
+                  <h4>PRs</h4>
                   <button type="button" hidden aria-expanded="false" aria-controls="paimon-rust-prs"></button>
                 </div>
                 <ul id="paimon-rust-prs">
@@ -432,7 +432,7 @@
               </summary>
               <div class="project-details">
                 <div class="pr-heading">
-                  <h4>Merged PRs</h4>
+                  <h4>PRs</h4>
                   <button type="button" hidden aria-expanded="false" aria-controls="calcite-prs"></button>
                 </div>
                 <ul id="calcite-prs">
@@ -557,7 +557,7 @@
               </summary>
               <div class="project-details">
                 <div class="pr-heading">
-                  <h4>Merged PRs</h4>
+                  <h4>PRs</h4>
                   <button type="button" hidden aria-expanded="false" aria-controls="flink-prs"></button>
                 </div>
                 <ul id="flink-prs">
@@ -627,7 +627,7 @@
               </summary>
               <div class="project-details">
                 <div class="pr-heading">
-                  <h4>Merged PRs</h4>
+                  <h4>PRs</h4>
                   <button type="button" hidden aria-expanded="false" aria-controls="flink-cdc-prs"></button>
                 </div>
                 <ul id="flink-cdc-prs">
@@ -672,7 +672,7 @@
 
               function showAll(expanded) {
                 for (const item of olderPRs) item.hidden = !expanded;
-                heading.textContent = expanded ? `${count} merged PRs` : `${initialLimit} of ${count} merged PRs`;
+                heading.textContent = expanded ? `${count} PRs` : `${initialLimit} of ${count} PRs`;
                 collapse.hidden = !expanded;
                 button.textContent = expanded ? "Show fewer" : `Show all ${count}`;
                 button.setAttribute("aria-expanded", String(expanded));
