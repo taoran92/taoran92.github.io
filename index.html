@@ -676,13 +676,14 @@
           </div>
 
           <script>
+            const sampleSize = 10;
             for (const list of document.querySelectorAll(".project-details ul")) {
               const pool = Array.from(list.children);
               const count = pool.length;
-              if (count <= 5) continue;
+              if (count <= sampleSize) continue;
 
-              // Keep five random entries in date order. Without JS the full list stays readable.
-              for (let i = 0; i < 5; i++) {
+              // Keep the random sample in date order. Without JS the full list stays readable.
+              for (let i = 0; i < sampleSize; i++) {
                 pool.splice(Math.floor(Math.random() * pool.length), 1);
               }
               const button = list.parentElement.querySelector("button");
