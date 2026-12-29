@@ -50,7 +50,7 @@
           </div>
 
           <div class="highlights-heading">
-            <h3 id="highlights-title">Selected contributions</h3>
+            <h3 id="highlights-title">Highlights</h3>
             <a href="#projects">By Project <span aria-hidden="true">↓</span></a>
           </div>
           <ul class="highlights" aria-labelledby="highlights-title">
@@ -59,20 +59,20 @@
               <p>Keep the first referral channel and the latest account status in one row, even if events arrive out of order.</p>
             </li>
             <li>
-              <a href="https://github.com/apache/paimon/pull/12298">Faster vector search with Arrow pre-filters <span class="pr-number">PyPaimon #12298 <span aria-hidden="true">↗</span></span></a>
-              <p>Single query filtered by tenant ID · Median end-to-end time <strong class="metric">70.08 ms → 39.55 ms (−43.6%)</strong>.</p>
-            </li>
-            <li>
               <a href="https://github.com/apache/paimon-rust/pull/1653">Stable bucket keys after column renames <span class="pr-number">Paimon Rust #1653 <span aria-hidden="true">↗</span></span></a>
               <p>Updates stay in the right bucket even when another column takes the old name.</p>
+            </li>
+            <li>
+              <a href="https://github.com/apache/paimon/pull/12298">Faster vector search with Arrow pre-filters <span class="pr-number">PyPaimon #12298 <span aria-hidden="true">↗</span></span></a>
+              <p>Single query filtered by tenant ID · Median end-to-end time <strong class="metric">70.08 ms → 39.55 ms (−43.6%)</strong>.</p>
             </li>
             <li>
               <a href="https://github.com/apache/paimon/pull/12049">Fewer deletion vector reads during reranking <span class="pr-number">PyPaimon #12049 <span aria-hidden="true">↗</span></span></a>
               <p>Eight queries on one file with 50% of rows deleted · DV reads <strong class="metric">3 → 1 (−66.7%)</strong>.</p>
             </li>
             <li>
-              <a href="https://github.com/apache/paimon/pull/11967">Reliable reads of nested BLOBs <span class="pr-number">PyPaimon #11967 <span aria-hidden="true">↗</span></span></a>
-              <p>Batch and streaming reads preserve both values when <code>meta.x</code> and <code>meta_x</code> share a flattened name.</p>
+              <a href="https://github.com/apache/paimon/pull/11908">Index pruning for primary-key vector search <span class="pr-number">PyPaimon #11908 <span aria-hidden="true">↗</span></span></a>
+              <p>Row ranges excluded 31 of 32 IVF-Flat files · Index files opened per call <strong class="metric">32 → 1 (−96.9%)</strong>.</p>
             </li>
           </ul>
 
