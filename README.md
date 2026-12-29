@@ -16,19 +16,7 @@ Open http://127.0.0.1:8000.
 
 Highlights link to a fixed selection of merged PRs. Each expandable repository row shows up to five randomly selected merged PRs in reverse chronological order. Use **Show all** to view the complete snapshot. Without JavaScript, expanding a repository shows the full list. Sampling runs locally without any GitHub API requests.
 
-[Sync merged PRs](.github/workflows/sync-prs.yml) runs daily at 08:17 Asia/Shanghai (00:17 UTC) and can also be started from the Actions tab on `gh-pages`. It queries GitHub for merged PRs by `taoran92` in the five listed Apache repositories. It refreshes the lists, counts and last-change date, and commits only when the page changes. Incomplete results, duplicate PRs and missing existing entries stop the sync before writing the page.
-
-The workflow uses the built-in token with `contents: write` and `pages: write`. It requests a Pages build after a push, retries unpublished revisions on later runs, and verifies the live HTML. Manual runs also request a build when there are no changes.
-
-New entries use the PR title, an inferred category and the UTC merge month. For a measured performance result, the script recognizes an optional single plain-text line in the PR body beginning with `Performance summary:` (up to 240 characters after the prefix). Include the workload, metric, baseline, result and units. The script does not infer benchmark numbers from tables. To curate an entry locally, remove `data-auto` from its `<li>` and edit the summary and category in `index.html`. Subsequent runs preserve it. Highlights are edited separately.
-
-To run locally with Python 3.9+ and an authenticated GitHub CLI, use the following commands from the repository root.
-
-```sh
-python3 -B -m unittest discover -s scripts
-python3 scripts/sync_prs.py
-git diff -- index.html
-```
+Maintain the snapshot manually in `index.html`. Add each merged PR as a `<li>` in the corresponding `.project-details ul`, newest first. Include the PR link, number, summary, type and merge month. For performance results, use `.pr-impact` to show the workload, metric, before and after values, units and percentage change. Update the repository count, overall total and date together.
 
 ## Page view statistics
 
