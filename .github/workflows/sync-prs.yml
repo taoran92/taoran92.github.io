@@ -1,0 +1,59 @@
+name: Sync merged PRs
+
+on:
+  schedule:
+    - cron: '17 0 * * *' # 08:17 in Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: sync-merged-prs
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/gh-pages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check sync logic
+        run: python3 -B -m unittest discover -s scripts
+      - name: Refresh merged PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_prs.py
+      - name: Publish changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git diff --check
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- index.html
+            git commit -m "Sync merged Apache pull requests on the homepage"
+            git push origin HEAD:gh-pages
+          fi
+
+          # A GITHUB_TOKEN push does not trigger branch-based Pages builds.
+          # Retry a missed build even if today's sync made no further changes.
+          sha=$(git rev-parse HEAD)
+          pages="repos/$GITHUB_REPOSITORY/pages/builds"
+          published=$(gh api "$pages/latest" --jq 'select(.status == "built") | .commit')
+          if [[ "$published" == "$sha" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            echo "Pages is already current."
+            exit 0
+          fi
+          gh api --method POST "$pages"
+          for attempt in {1..30}; do
+            sleep 8
+            published=$(gh api "$pages/latest" --jq 'select(.status == "built") | .commit')
+            if [[ "$published" == "$sha" ]] && curl -fsSL --max-time 15 "https://taoran92.github.io/?v=$sha" | cmp -s index.html -; then
+              echo "Verified published homepage at $sha."
+              exit 0
+            fi
+          done
+          echo "::error::Could not verify the published homepage at $sha."
+          exit 1

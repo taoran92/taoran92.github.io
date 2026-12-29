@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://taoran92.github.io/">
     <title>Ran Tao · Software Engineer</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=projects-1">
+    <link rel="stylesheet" href="styles.css?v=projects-2">
     <script src="visitors.js?v=3" defer></script>
   </head>
   <body>
@@ -46,7 +46,7 @@
         <section id="community" class="section community-section" aria-labelledby="community-title">
           <div class="section-heading">
             <h2 id="community-title">Open Source</h2>
-            <p><a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Ataoran92+repo%3Aapache%2Fpaimon+repo%3Aapache%2Fpaimon-rust+repo%3Aapache%2Fcalcite+repo%3Aapache%2Fflink+repo%3Aapache%2Fflink-cdc&amp;type=pullrequests">95 merged PRs across 5 repositories <span aria-hidden="true">↗</span></a> <span class="snapshot-date">as of <time datetime="2026-12-29">Dec 29, 2026</time></span></p>
+            <p><a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Ataoran92+repo%3Aapache%2Fpaimon+repo%3Aapache%2Fpaimon-rust+repo%3Aapache%2Fcalcite+repo%3Aapache%2Fflink+repo%3Aapache%2Fflink-cdc&amp;type=pullrequests">95 merged PRs across 5 repositories <span aria-hidden="true">↗</span></a> <span class="snapshot-date">Updated <time datetime="2026-12-29">Dec 29, 2026</time></span></p>
           </div>
 
           <h3>Highlights</h3>
@@ -54,7 +54,7 @@
             <a class="highlight" href="https://github.com/apache/paimon/pull/12298">
               <span class="highlight-source"><img src="assets/logos/paimon.svg" alt="" width="26" height="26"> Apache Paimon <span class="pr-number">#12298 <span aria-hidden="true">↗</span></span></span>
               <strong>Vector search in PyPaimon</strong>
-              <span>In a single-query benchmark, Arrow cut median pre-filter time from 44.12 to 15.52 ms (−64.8%).</span>
+              <span>Arrow sped up filtering by tenant ID. Median pre-filter time for one query 44.12 ms → 15.52 ms (−64.8%).</span>
             </a>
             <a class="highlight" href="https://github.com/apache/calcite/pull/3644">
               <span class="highlight-source"><img src="assets/logos/calcite.ico" alt="" width="26" height="26"> Apache Calcite <span class="pr-number">#3644 <span aria-hidden="true">↗</span></span></span>
@@ -64,7 +64,7 @@
             <a class="highlight" href="https://github.com/apache/flink-cdc/pull/4422">
               <span class="highlight-source"><img src="assets/logos/flink.png" alt="" width="26" height="26"> Apache Flink CDC <span class="pr-number">#4422 <span aria-hidden="true">↗</span></span></span>
               <strong>MySQL table filtering</strong>
-              <span>Caching filter results by table lets Flink CDC skip repeated regex checks on MySQL binlog events.</span>
+              <span>With caching, four lookups across two MySQL tables needed only two filter evaluations in the regression test.</span>
             </a>
           </div>
 
@@ -84,12 +84,12 @@
                 </div>
                 <ul id="paimon-prs">
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12298"><span class="pr-number">#12298</span> Used Arrow to filter integer columns before vector search in PyPaimon.</a>
+                    <a href="https://github.com/apache/paimon/pull/12298"><span class="pr-number">#12298</span> <span>Used Arrow to pre-filter vector searches by tenant ID. <span class="pr-impact">Single query, median pre-filter time 44.12 ms → 15.52 ms (−64.8%). End to end 70.08 ms → 39.55 ms (−43.6%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12217"><span class="pr-number">#12217</span> Reused deletion vectors across batched vector lookups.</a>
+                    <a href="https://github.com/apache/paimon/pull/12217"><span class="pr-number">#12217</span> <span>Reused deletion vectors (DVs) for eight queries sharing eight data files. <span class="pr-impact">DV reads during lookup 16 → 8 (−50.0%). Across the full batch 24 → 16 (−33.3%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
@@ -99,32 +99,32 @@
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12248"><span class="pr-number">#12248</span> Skipped fully deleted files during primary-key vector search.</a>
+                    <a href="https://github.com/apache/paimon/pull/12248"><span class="pr-number">#12248</span> <span>Skipped an unindexed file when its deletion count showed that no rows survived. <span class="pr-impact">Per search, data file scans 1 → 0 (−100.0%) and DV reads 2 → 0 (−100.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12263"><span class="pr-number">#12263</span> Read vector distance metrics without initializing a search in PyPaimon.</a>
+                    <a href="https://github.com/apache/paimon/pull/12263"><span class="pr-number">#12263</span> <span>Read distance metrics without initializing all 32 IVF-PQ shards for search. <span class="pr-impact">Index range GETs per query 64 → 32 (−50.0%). Median latency 107.1 ms → 74.1 ms (−30.8%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12066"><span class="pr-number">#12066</span> Reused deletion vectors when applying pre-filters to vector searches.</a>
+                    <a href="https://github.com/apache/paimon/pull/12066"><span class="pr-number">#12066</span> <span>Reused deletion vectors during pre-filtering across 24 files with mixed deletion counts. <span class="pr-impact">DV reads 40 → 12 (−70.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12008"><span class="pr-number">#12008</span> Skipped Ray search tasks for buckets with no matching rows.</a>
+                    <a href="https://github.com/apache/paimon/pull/12008"><span class="pr-number">#12008</span> <span>Skipped Ray index searches for a fully deleted bucket with 32 IVF-Flat indexes. <span class="pr-impact">Median reader time for one query 7.74 ms → 0.07 ms (−99.1%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/12049"><span class="pr-number">#12049</span> Eliminated redundant deletion vector reads during primary-key index searches.</a>
+                    <a href="https://github.com/apache/paimon/pull/12049"><span class="pr-number">#12049</span> <span>Reused deletion checks when refining eight queries on a file with half its rows deleted. <span class="pr-impact">DV reads 3 → 1 (−66.7%). Local median batch time 9.77 ms → 7.24 ms (−25.9%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/11958"><span class="pr-number">#11958</span> Skipped Vindex and Lumina index loads when the row ID filter matched nothing.</a>
+                    <a href="https://github.com/apache/paimon/pull/11958"><span class="pr-number">#11958</span> <span>Skipped Vindex and Lumina loads for empty row ID filters. <span class="pr-impact">Across 32 Vindex files, opens per single query or eight-query batch 32 → 0 (−100.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
@@ -144,12 +144,12 @@
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/11896"><span class="pr-number">#11896</span> Skipped scheduling local vector searches on shards excluded by filters.</a>
+                    <a href="https://github.com/apache/paimon/pull/11896"><span class="pr-number">#11896</span> <span>Skipped local search tasks when a filter matched at most one of 32 shards. <span class="pr-impact">Thread pool submissions 32 → 0 (−100.0%). Median query latency fell by 26–47%.</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/11908"><span class="pr-number">#11908</span> Avoided vector index reads for empty row ID filters on primary-key tables.</a>
+                    <a href="https://github.com/apache/paimon/pull/11908"><span class="pr-number">#11908</span> <span>Pruned IVF-Flat index files by row range before primary-key vector search. <span class="pr-impact">With 31 of 32 files excluded, index file opens per call 32 → 1 (−96.9%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
@@ -159,17 +159,17 @@
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/11789"><span class="pr-number">#11789</span> Skipped vector index files excluded by the row ID filter in PyPaimon.</a>
+                    <a href="https://github.com/apache/paimon/pull/11789"><span class="pr-number">#11789</span> <span>Skipped the excluded IVF-Flat range in a two-range PyPaimon query. <span class="pr-impact">Index files opened 2 → 1 (−50.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/11784"><span class="pr-number">#11784</span> Avoided opening Lumina indexes when no row IDs matched.</a>
+                    <a href="https://github.com/apache/paimon/pull/11784"><span class="pr-number">#11784</span> <span>Returned early when a row ID filter excluded a Lumina shard. <span class="pr-impact">Index files opened for the excluded shard 1 → 0 (−100.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/11759"><span class="pr-number">#11759</span> Skipped native vector indexes for ranges with no matching rows.</a>
+                    <a href="https://github.com/apache/paimon/pull/11759"><span class="pr-number">#11759</span> <span>Skipped native vector indexes for ranges with no matching row IDs. <span class="pr-impact">Index files opened per excluded range 1 → 0 (−100.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-12">Dec 2026</time>
                   </li>
@@ -289,7 +289,7 @@
                     <time datetime="2026-10">Oct 2026</time>
                   </li>
                   <li>
-                    <a href="https://github.com/apache/paimon/pull/10638"><span class="pr-number">#10638</span> Pushed down Spark bucket filters to skip unrelated files.</a>
+                    <a href="https://github.com/apache/paimon/pull/10638"><span class="pr-number">#10638</span> <span>Pushed a filter on buckets 0 and 1 into a four-bucket Spark scan. <span class="pr-impact">Planned data files 4 → 2 (−50.0%). Scan output 400 → 204 rows (−49.0%).</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-10">Oct 2026</time>
                   </li>
@@ -624,7 +624,7 @@
                 </div>
                 <ul id="flink-cdc-prs">
                   <li>
-                    <a href="https://github.com/apache/flink-cdc/pull/4422"><span class="pr-number">#4422</span> Cached MySQL table filter results to avoid repeating regex checks for each event.</a>
+                    <a href="https://github.com/apache/flink-cdc/pull/4422"><span class="pr-number">#4422</span> <span>Cached MySQL table filter results by table ID. <span class="pr-impact">In the regression test, four lookups across two tables required only two predicate evaluations.</span></span></a>
                     <span>Performance</span>
                     <time datetime="2026-08">Aug 2026</time>
                   </li>
