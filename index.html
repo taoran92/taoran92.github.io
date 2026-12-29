@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://taoran92.github.io/">
     <title>Ran Tao · Software Engineer</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=projects-6">
+    <link rel="stylesheet" href="styles.css?v=projects-7">
     <script src="visitors.js?v=3" defer></script>
   </head>
   <body>
@@ -29,7 +29,7 @@
       <main id="main">
         <section id="about" class="profile" aria-labelledby="profile-title">
           <div class="profile-heading">
-            <p class="eyebrow">TAORAN92 / SOFTWARE ENGINEER</p>
+            <p class="eyebrow">SOFTWARE ENGINEER</p>
             <h1 id="profile-title">Ran Tao</h1>
             <p class="role">Stream Processing · SQL Engines</p>
           </div>
@@ -73,7 +73,7 @@
                   <a href="https://github.com/apache/paimon/pull/12298">Arrow pre-filters for vector search <span class="pr-number">PyPaimon #12298 <span aria-hidden="true">↗</span></span></a>
                   <p>Evaluated integer predicates in Arrow batches while keeping matches aligned with physical row positions after deletes.</p>
                 </td>
-                <td>Single query filtered by tenant ID<br>Median pre-filter time <strong>44.12 ms → 15.52 ms (−64.8%)</strong><br>Median end-to-end time <strong>70.08 ms → 39.55 ms (−43.6%)</strong></td>
+                <td>Single query filtered by tenant ID<br>Median pre-filter time <span class="metric">44.12 ms → 15.52 ms (−64.8%)</span><br>Median end-to-end time <span class="metric">70.08 ms → 39.55 ms (−43.6%)</span></td>
               </tr>
               <tr>
                 <td>
@@ -87,7 +87,7 @@
                   <a href="https://github.com/apache/paimon/pull/12049">Deletion vector reuse during reranking <span class="pr-number">PyPaimon #12049 <span aria-hidden="true">↗</span></span></a>
                   <p>Reused deletion checks from the index search when fetching original vectors to refine the ranking at the same snapshot.</p>
                 </td>
-                <td>Eight queries on one file with half its rows deleted<br>DV reads <strong>3 → 1 (−66.7%)</strong><br>Local median batch time <strong>9.77 ms → 7.24 ms (−25.9%)</strong></td>
+                <td>Eight queries on one file with half its rows deleted<br>DV reads <span class="metric">3 → 1 (−66.7%)</span><br>Local median batch time <span class="metric">9.77 ms → 7.24 ms (−25.9%)</span></td>
               </tr>
               <tr>
                 <td>
@@ -689,42 +689,30 @@
               for (let i = 0; i < sampleSize; i++) {
                 pool.splice(Math.floor(Math.random() * pool.length), 1);
               }
+              const heading = list.parentElement.querySelector("h4");
               const button = list.parentElement.querySelector("button");
+              const collapse = button.cloneNode();
+              collapse.textContent = "Show fewer";
+              collapse.setAttribute("aria-expanded", "true");
+              list.after(collapse);
+
               function showAll(expanded) {
                 for (const item of pool) item.hidden = !expanded;
+                heading.textContent = expanded ? `${count} merged PRs` : `${sampleSize} of ${count} merged PRs`;
+                collapse.hidden = !expanded;
                 button.textContent = expanded ? "Show fewer" : `Show all ${count}`;
                 button.setAttribute("aria-expanded", String(expanded));
               }
               showAll(false);
               button.hidden = false;
               button.addEventListener("click", () => showAll(button.getAttribute("aria-expanded") !== "true"));
+              collapse.addEventListener("click", () => {
+                showAll(false);
+                button.focus({ preventScroll: true });
+                list.closest("details").scrollIntoView();
+              });
             }
           </script>
-
-          <section class="community-activities" aria-labelledby="activities-title">
-            <h3 id="activities-title">Community Activities</h3>
-            <ul class="activity-list">
-              <li>
-                <time datetime="2021">2021</time>
-                <div class="activity-details">
-                  <p class="activity-title">Flink Forward Asia</p>
-                  <p class="activity-description">Topic: Flink Hot Updates &amp; Automatic Tuning at Ant Group</p>
-                </div>
-              </li>
-              <li>
-                <time datetime="2019">2019</time>
-                <div class="activity-details">
-                  <p class="activity-title">Speaker at Flink Meetup <span class="activity-location">· Hangzhou</span></p>
-                </div>
-              </li>
-              <li>
-                <time datetime="2018">2018</time>
-                <div class="activity-details">
-                  <p class="activity-title">Speaker at Spark Meetup <span class="activity-location">· Hangzhou</span></p>
-                </div>
-              </li>
-            </ul>
-          </section>
         </section>
 
         <section id="experience" class="section" aria-labelledby="experience-title">
@@ -755,6 +743,31 @@
               <p class="experience-description">Developed Spark Streaming and the real-time computing platform, including data connectors and reusable job templates. Built BI data pipelines with data lineage and end-to-end monitoring for core business lines.</p>
             </article>
           </div>
+        </section>
+
+        <section id="activities" class="section" aria-labelledby="activities-title">
+          <div class="section-heading"><h2 id="activities-title">Community Activities</h2></div>
+          <ul class="activity-list">
+            <li>
+              <time datetime="2021">2021</time>
+              <div class="activity-details">
+                <p class="activity-title">Flink Forward Asia</p>
+                <p class="activity-description">Topic: Flink Hot Updates &amp; Automatic Tuning at Ant Group</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2019">2019</time>
+              <div class="activity-details">
+                <p class="activity-title">Speaker at Flink Meetup <span class="activity-location">· Hangzhou</span></p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2018">2018</time>
+              <div class="activity-details">
+                <p class="activity-title">Speaker at Spark Meetup <span class="activity-location">· Hangzhou</span></p>
+              </div>
+            </li>
+          </ul>
         </section>
 
         <section id="contact" class="contact-section" aria-labelledby="contact-title">
