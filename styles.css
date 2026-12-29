@@ -118,7 +118,7 @@ h3 { font-size: 16px; line-height: 1.5; font-weight: 600; }
   color: var(--muted);
 }
 .project-details li a { display: grid; grid-template-columns: 60px 1fr; gap: 12px; align-items: baseline; color: #354254; font-size: 14px; overflow-wrap: anywhere; }
-.pr-impact { display: block; margin-top: 3px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pr-impact { display: block; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .project-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 12px; }
 .activity-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .activity-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid var(--line); }
