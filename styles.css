@@ -52,23 +52,29 @@ h3 { font-size: 17px; line-height: 1.5; font-weight: 600; }
 .project-links, .pr-number { color: var(--accent); }
 .community-section a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .snapshot-date { margin-left: 10px; white-space: nowrap; }
-.highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
-.highlight {
-  padding: 19px 20px 21px;
-  background: var(--surface);
+.highlights {
+  width: 100%;
+  margin-bottom: 32px;
   border: 1px solid var(--line);
   border-radius: 12px;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: var(--surface);
   color: #526071;
   font-size: 13px;
   line-height: 1.6;
+  text-align: left;
 }
-.highlight-source { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; }
+.highlights th { padding: 11px 20px; color: var(--ink); font-size: 12px; font-weight: 600; }
+.highlights th:first-child { width: 56%; }
+.highlights td { padding: 15px 20px; border-top: 1px solid var(--line); vertical-align: middle; }
+.highlights a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--ink); font-weight: 600; font-size: 14px; }
+.highlights p { margin-top: 4px; }
+.highlights strong { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.highlights br ~ strong { display: inline-block; }
+.highlights code { font: 12px var(--mono); }
 .community-section img { object-fit: contain; }
 .pr-number, .pr-count, .project-details time { font: 12px/1.6 var(--mono); white-space: nowrap; }
-.highlight-source .pr-number { margin-left: auto; }
-.highlight strong { display: block; margin: 15px 0 5px; font-size: 16px; font-weight: 600; color: var(--ink); }
-.highlights .highlight:hover { text-decoration: none; color: #526071; border-color: #9bb2c8; }
-.highlight:hover strong { color: var(--accent); }
 .projects { border-top: 1px solid var(--line); }
 .projects details { border-bottom: 1px solid var(--line); }
 .projects summary {
@@ -141,9 +147,7 @@ h3 { font-size: 17px; line-height: 1.5; font-weight: 600; }
   .site-shell { width: calc(100% - 48px); }
   .profile { gap: 32px; }
   .profile-details { padding-left: 28px; }
-  .highlights { grid-template-columns: 1fr; gap: 12px; }
-  .highlight { padding: 16px 18px; }
-  .highlight strong { margin-top: 8px; font-size: 15px; }
+  .highlights th, .highlights td { padding: 12px 14px; }
   .projects summary { grid-template-columns: 24px 1fr auto 12px; gap: 4px 12px; }
   .project-focus { grid-column: 2 / -1; grid-row: 2; }
   .project-details { padding: 14px 16px; }
@@ -171,6 +175,13 @@ h3 { font-size: 17px; line-height: 1.5; font-weight: 600; }
   .community-section .section-heading p { margin-top: 4px; }
   .snapshot-date { display: inline-block; margin-left: 0; }
   .highlights { margin-bottom: 24px; }
+  .highlights thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .highlights tbody, .highlights tbody tr, .highlights td { display: block; }
+  .highlights tr + tr { border-top: 1px solid var(--line); }
+  .highlights td { padding: 16px 16px 0; border: 0; }
+  .highlights td + td { padding: 8px 16px 16px; }
+  .highlights td + td::before { content: "Impact"; display: block; color: var(--ink); font-size: 12px; font-weight: 600; }
+  .highlights a { display: flex; flex-direction: column; }
   .projects summary { padding: 14px 0; gap: 4px 9px; }
   .project-focus { font-size: 12px; }
   .project-details li a { display: block; }

@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://taoran92.github.io/">
     <title>Ran Tao · Software Engineer</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=projects-3">
+    <link rel="stylesheet" href="styles.css?v=projects-4">
     <script src="visitors.js?v=3" defer></script>
   </head>
   <body>
@@ -49,24 +49,52 @@
             <p>95 merged PRs across 5 repositories <span class="snapshot-date">Updated <time datetime="2026-12-29">Dec 29, 2026</time></span></p>
           </div>
 
-          <h3>Highlights</h3>
-          <div class="highlights">
-            <a class="highlight" href="https://github.com/apache/paimon/pull/12298">
-              <span class="highlight-source"><img src="assets/logos/paimon.svg" alt="" width="26" height="26"> Apache Paimon <span class="pr-number">#12298 <span aria-hidden="true">↗</span></span></span>
-              <strong>Vector search in PyPaimon</strong>
-              <span>Arrow sped up filtering by tenant ID. Median pre-filter time for one query 44.12 ms → 15.52 ms (−64.8%).</span>
-            </a>
-            <a class="highlight" href="https://github.com/apache/calcite/pull/3644">
-              <span class="highlight-source"><img src="assets/logos/calcite.ico" alt="" width="26" height="26"> Apache Calcite <span class="pr-number">#3644 <span aria-hidden="true">↗</span></span></span>
-              <strong>Ordered ARRAY subqueries</strong>
-              <span>Calcite now honors ORDER BY inside an ARRAY subquery even when the query has no LIMIT.</span>
-            </a>
-            <a class="highlight" href="https://github.com/apache/flink-cdc/pull/4422">
-              <span class="highlight-source"><img src="assets/logos/flink.png" alt="" width="26" height="26"> Apache Flink CDC <span class="pr-number">#4422 <span aria-hidden="true">↗</span></span></span>
-              <strong>MySQL table filtering</strong>
-              <span>With caching, four lookups across two MySQL tables needed only two filter evaluations in the regression test.</span>
-            </a>
-          </div>
+          <h3 id="highlights-title">Highlights</h3>
+          <table class="highlights" aria-labelledby="highlights-title">
+            <thead>
+              <tr>
+                <th scope="col">Contribution</th>
+                <th scope="col">Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a href="https://github.com/apache/paimon/pull/10547">Partial updates with independent sort orders <span class="pr-number">Paimon #10547 <span aria-hidden="true">↗</span></span></a>
+                  <p>Added per-group ordering so each group of columns can keep the earliest or latest event during a merge.</p>
+                </td>
+                <td>A single row can retain both the <strong>latest account status</strong> and the <strong>first referral channel</strong>, even when events arrive out of order.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/apache/paimon/pull/12298">Arrow pre-filters for vector search <span class="pr-number">PyPaimon #12298 <span aria-hidden="true">↗</span></span></a>
+                  <p>Evaluated integer predicates in Arrow batches while keeping matches aligned with physical row positions after deletes.</p>
+                </td>
+                <td>Single query filtered by tenant ID<br>Median pre-filter time <strong>44.12 ms → 15.52 ms (−64.8%)</strong><br>Median end-to-end time <strong>70.08 ms → 39.55 ms (−43.6%)</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/apache/paimon-rust/pull/1653">Bucket keys across column renames <span class="pr-number">Paimon Rust #1653 <span aria-hidden="true">↗</span></span></a>
+                  <p>Kept bucket keys bound to the original columns when one ALTER statement renames a column and reuses its old name.</p>
+                </td>
+                <td>Updates stay in the same bucket. In the regression test, a key that returned both 100 and 999 now returns <strong>only the latest value, 999</strong>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/apache/paimon/pull/12049">Deletion vector reuse during reranking <span class="pr-number">PyPaimon #12049 <span aria-hidden="true">↗</span></span></a>
+                  <p>Reused deletion checks from the index search when fetching original vectors to refine the ranking at the same snapshot.</p>
+                </td>
+                <td>Eight queries on one file with half its rows deleted<br>DV reads <strong>3 → 1 (−66.7%)</strong><br>Local median batch time <strong>9.77 ms → 7.24 ms (−25.9%)</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://github.com/apache/paimon/pull/11967">Nested fields in multimodal reads <span class="pr-number">PyPaimon #11967 <span aria-hidden="true">↗</span></span></a>
+                  <p>Identified BLOBs by source path and column position when Arrow flattened nested fields with conflicting names.</p>
+                </td>
+                <td>Batch and streaming reads now preserve <strong>both the scalar and the BLOB bytes</strong> when <code>meta.x</code> maps to an existing <code>meta_x</code> column.</td>
+              </tr>
+            </tbody>
+          </table>
 
           <h3>By Project</h3>
           <div class="projects">
